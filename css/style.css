@@ -690,7 +690,7 @@ figcaption {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 32px;
+  margin: 40px 0 0;
 }
 
 .filtro {

@@ -82,7 +82,7 @@ pulsantiFiltro.forEach(function (pulsanteFiltro) {
       unPulsante.classList.remove("attivo");
     });
 
-    // togli la classe "attivo" da tutti i pulsanti
+    // accendi solo il pulsante cliccato
     pulsanteFiltro.classList.add("attivo");
   });
 
@@ -96,14 +96,27 @@ if (tela) {
   const pennello = tela.getContext("2d");
   const DIMENSIONE = 16;
   const PAUSA = 55; // millesimi di secondo tra un fotogramma e l'altro
+
+  const PROBABILITA_FIOCCO = 0.08; // 8 caratteri su 100 diventano fiocchi
+
   const CARATTERI = "アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロ0123456789";
   let colonne = [];
   let ultimoDisegno = 0;
-  let visibile = true; // NUOVO
+  let visibile = true;
 
-  // NUOVO: la persona ha chiesto al sistema di ridurre il movimento?
+  // La persona ha chiesto al sistema di ridurre il movimento?
   const menoMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // È il periodo delle feste? Dal 1° dicembre al 6 gennaio
+  function sonoLeFeste() {
+    const oggi = new Date();
+    const mese = oggi.getMonth();   // 0 = gennaio ... 11 = dicembre
+    const giorno = oggi.getDate();  // il giorno del mese, da 1 a 31
+    return mese === 11 || (mese === 0 && giorno <= 6);
+  }
+
+  const feste = sonoLeFeste();
+  
   // RICETTA 1: misura la tela e prepara le colonne
   function preparaTela() {
     tela.width = tela.clientWidth;
@@ -122,13 +135,20 @@ if (tela) {
     pennello.fillRect(0, 0, tela.width, tela.height);
 
     pennello.font = DIMENSIONE + "px monospace";
-    pennello.fillStyle = "rgba(0, 237, 246, 0.45)";
 
     colonne.forEach(function (riga, i) {
-      const lettera = CARATTERI[Math.floor(Math.random() * CARATTERI.length)];
       const x = i * DIMENSIONE;
       const y = (riga + 1) * DIMENSIONE;
-      pennello.fillText(lettera, x, y);
+
+      // a Natale, ogni tanto un fiocco bianco al posto della lettera
+      if (feste && Math.random() < PROBABILITA_FIOCCO) {
+        pennello.fillStyle = "rgba(255, 255, 255, 0.8)";
+        pennello.fillText("\u2744\uFE0E", x, y);
+      } else {
+        const lettera = CARATTERI[Math.floor(Math.random() * CARATTERI.length)];
+        pennello.fillStyle = "rgba(0, 237, 246, 0.45)";
+        pennello.fillText(lettera, x, y);
+      }
 
       if (y > tela.height && Math.random() > 0.975) {
         colonne[i] = 0;
@@ -140,14 +160,14 @@ if (tela) {
 
   // RICETTA 3: il ciclo che fa muovere tutto
   function ciclo(tempo) {
-    if (visibile && tempo - ultimoDisegno > PAUSA) { // NUOVO: "visibile &&"
+    if (visibile && tempo - ultimoDisegno > PAUSA) {
       disegna();
       ultimoDisegno = tempo;
     }
     requestAnimationFrame(ciclo);
   }
 
-  // NUOVO: un "osservatore" che avvisa quando la tela entra o esce dallo schermo
+  // Un "osservatore" che avvisa quando la tela entra o esce dallo schermo
   const osservatore = new IntersectionObserver(function (voci) {
     visibile = voci[0].isIntersecting;
   });
@@ -157,7 +177,7 @@ if (tela) {
   preparaTela();
   window.addEventListener("resize", preparaTela);
 
-  // NUOVO: pioggia ferma per chi ha chiesto meno movimento, altrimenti in movimento
+  // Pioggia ferma per chi ha chiesto meno movimento, altrimenti in movimento
   if (menoMovimento) {
     for (let k = 0; k < 80; k++) {
       disegna();
