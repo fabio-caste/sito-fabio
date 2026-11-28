@@ -129,6 +129,7 @@ a {
 header {
   position: sticky;
   top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -685,6 +686,7 @@ figcaption {
 .filtri {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-bottom: 32px;
 }
@@ -717,4 +719,67 @@ figcaption {
 /* le sezioni nascoste dal filtro */
 .sezione-progetti.nascosta {
   display: none;
+}
+
+/* ===== GALLERIA INSTAGRAM ===== */
+
+/* Tre colonne sul computer */
+.griglia-instagram {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* Ogni post: una cornice che taglia ciò che esce */
+.griglia-instagram a {
+  position: relative;
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Le immagini: tutte 3:4, ritagliate tenendo la parte alta */
+.griglia-instagram img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.3s;
+}
+
+/* Al passaggio del mouse l'immagine si avvicina un poco */
+.griglia-instagram a:hover img {
+  transform: scale(1.05);
+}
+
+/* Contorno ciano per chi naviga con la tastiera */
+.griglia-instagram a:focus-visible {
+  outline: 2px solid var(--colore-link);
+  outline-offset: 2px;
+}
+
+/* Il simbolo del play, solo sui reel */
+.griglia-instagram .reel::after {
+  content: "\25B6\FE0E";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--colore-link);
+  background-color: rgba(11, 15, 20, 0.75);
+  border-radius: 50%;
+}
+
+/* Due colonne sul cellulare */
+@media (max-width: 700px) {
+  .griglia-instagram {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
