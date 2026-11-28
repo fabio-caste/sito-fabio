@@ -96,9 +96,7 @@ if (tela) {
   const pennello = tela.getContext("2d");
   const DIMENSIONE = 16;
   const PAUSA = 55; // millesimi di secondo tra un fotogramma e l'altro
-
   const PROBABILITA_FIOCCO = 0.08; // 8 caratteri su 100 diventano fiocchi
-
   const CARATTERI = "アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロ0123456789";
   let colonne = [];
   let ultimoDisegno = 0;
@@ -117,6 +115,88 @@ if (tela) {
 
   const feste = sonoLeFeste();
   
+  // ----- LA SCRITTA DELLE FESTE -----
+  const FRASE = "BUONE FESTE!";
+  const DIMENSIONE_FRASE = 24;   // più grande dei caratteri della pioggia
+  const RIGA_FRASE = 2;          // la riga della pioggia dove si accende
+  let lettereAccese = [];
+  let fase = "attesa";           // attesa → accendi → mostra → svanisci → attesa
+  let contatore = 0;
+  let luce = 1;
+
+  // Tutte le lettere spente (gli spazi contano già come accesi)
+  function ricominciaFrase() {
+    lettereAccese = FRASE.split("").map(function (lettera) {
+      return lettera === " ";
+    });
+    fase = "attesa";
+    contatore = 0;
+    luce = 1;
+  }
+
+  // Dove sta la lettera numero k: la sua x e la colonna di pioggia sotto di lei
+  function posizioneLettera(k) {
+    const larghezzaFrase = FRASE.length * DIMENSIONE_FRASE;
+    const inizio = (tela.width - larghezzaFrase) / 2;
+    const x = inizio + k * DIMENSIONE_FRASE + DIMENSIONE_FRASE / 2;
+    return { x: x, colonna: Math.floor(x / DIMENSIONE) };
+  }
+
+  // Il "semaforo": a ogni fotogramma decide in che fase siamo
+  function aggiornaFrase() {
+    contatore++;
+
+    if (fase === "attesa" && contatore > 60) {
+      fase = "accendi";
+      contatore = 0;
+      // le colonne sotto la scritta ripartono dall'alto, così si forma presto
+      for (let k = 0; k < FRASE.length; k++) {
+        colonne[posizioneLettera(k).colonna] = Math.floor(Math.random() * -60);
+      }
+    } else if (fase === "accendi") {
+      for (let k = 0; k < FRASE.length; k++) {
+        if (colonne[posizioneLettera(k).colonna] === RIGA_FRASE) {
+          lettereAccese[k] = true;
+        }
+      }
+      if (lettereAccese.every(function (accesa) { return accesa; })) {
+        fase = "mostra";
+        contatore = 0;
+      }
+    } else if (fase === "mostra" && contatore > 90) {
+      fase = "svanisci";
+    } else if (fase === "svanisci") {
+      luce = luce - 0.04;
+      if (luce <= 0) {
+        ricominciaFrase();
+      }
+    }
+  }
+
+  // Disegna le lettere già accese, sopra la pioggia
+  function disegnaFrase() {
+    const y = (RIGA_FRASE + 1) * DIMENSIONE;
+    pennello.save();
+    pennello.font = "bold " + DIMENSIONE_FRASE + "px monospace";
+    pennello.textAlign = "center";
+    pennello.shadowColor = "rgba(0, 237, 246, 0.9)";
+
+    for (let k = 0; k < FRASE.length; k++) {
+      if (lettereAccese[k] && FRASE[k] !== " ") {
+        const x = posizioneLettera(k).x;
+        // cancello la pioggia sotto la lettera, senza alone...
+        pennello.shadowBlur = 0;
+        pennello.fillStyle = "rgba(11, 15, 20, " + luce + ")";
+        pennello.fillRect(x - DIMENSIONE_FRASE / 2, y - DIMENSIONE_FRASE, DIMENSIONE_FRASE, DIMENSIONE_FRASE + 4);
+        // ...poi scrivo la lettera, bianca con l'alone ciano
+        pennello.shadowBlur = 10;
+        pennello.fillStyle = "rgba(255, 255, 255, " + luce + ")";
+        pennello.fillText(FRASE[k], x, y);
+      }
+    }
+    pennello.restore();
+  }
+
   // RICETTA 1: misura la tela e prepara le colonne
   function preparaTela() {
     tela.width = tela.clientWidth;
@@ -156,6 +236,12 @@ if (tela) {
         colonne[i] = riga + 1;
       }
     });
+
+    // a Natale, la scritta
+    if (feste) {
+      aggiornaFrase();
+      disegnaFrase();
+    }
   }
 
   // RICETTA 3: il ciclo che fa muovere tutto
@@ -175,12 +261,19 @@ if (tela) {
 
   // AVVIO
   preparaTela();
+  ricominciaFrase();
   window.addEventListener("resize", preparaTela);
 
   // Pioggia ferma per chi ha chiesto meno movimento, altrimenti in movimento
   if (menoMovimento) {
     for (let k = 0; k < 80; k++) {
       disegna();
+    }
+    // a Natale la scritta compare intera, ferma
+    if (feste) {
+      lettereAccese = FRASE.split("").map(function () { return true; });
+      luce = 1;
+      disegnaFrase();
     }
   } else {
     requestAnimationFrame(ciclo);
