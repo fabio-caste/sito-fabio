@@ -241,6 +241,8 @@ h3 {
 
 .hero {
   padding: 100px 0;
+  position: relative;
+  isolation: isolate;
 }
 
 /* Sezione d'apertura */
@@ -782,4 +784,26 @@ figcaption {
   .griglia-instagram {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* ===== PIOGGIA DI MATRIX ===== */
+#pioggia {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  grid-column: auto;
+  grid-row: auto;
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* Niente barra di scorrimento orizzontale per colpa della tela larga */
+body {
+  overflow-x: clip;
 }
