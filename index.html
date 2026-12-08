@@ -37,22 +37,26 @@
         <li><a href="#competenze">Competenze</a></li>
         <li><a href="#esperienze">Esperienze</a></li>
         <li><a href="#formazione">Formazione</a></li>
-        <li><a href="#progetti">Progetti</a></li>
+        <li><a href="progetti.html">Progetti</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
   </header>
   <main>
-        <section class="hero">
+    <section class="hero hero-foto hero-foto-sinistra">
+      <figure class="apertura-immagine">
+        <img class="specchiata" src="img/foto-apertura-1280.webp"
+          srcset="img/foto-apertura-1280.webp 1280w, img/foto-apertura-2560.webp 2560w" sizes="100vw" width="2560"
+          height="1345" fetchpriority="high"
+          alt="Fabio, con maglione e berretto ciano, guarda in alto una città capovolta che pende dal cielo">
+        <figcaption>Immagine realizzata con l'AI.</figcaption>
+      </figure>
       <canvas id="pioggia" aria-hidden="true"></canvas>
-      <h1>Fabio Castelletto</h1>
+      <div class="hero-testo">
+        <h1>Fabio Castelletto</h1>
         <p class="intro">Aiuto i brand a farsi scegliere, non solo a farsi vedere.</p>
-        <figure class="apertura-immagine">
-          <img src="img/foto-orizzontale-sito.webp" width="1798" height="1004" fetchpriority="high"
-            alt="Fabio, con maglione e berretto ciano, guarda in alto una città capovolta che pende dal cielo">
-          <figcaption>Immagine realizzata con l'AI.</figcaption>
-        </figure>
         <a href="#contatti" class="pulsante">Contattami</a>
+      </div>
     </section>
     <section id="chi-sono">
       <h2>Chi sono</h2>
@@ -67,7 +71,7 @@
       <p>Curando io stesso la comunicazione e i social dell'attività, ho scoperto la nuova passione: creare contenuti.
         L'esperienza con i clienti mi ha insegnato qual è il vero valore aggiunto da offrire: la fiducia.</p>
       <p>Da allora ho trasformato quella passione in un mestiere. Dopo il Master in Social Media ottenuto sulla
-        piattaforma Start2Impact, creo grafiche, video e testi che aiutano i brand a farsi scegliere, non solo a farsi
+        piattaforma <a href="https://www.start2impact.it/" target="_blank" rel="noopener">start2impact</a>, creo grafiche, video e testi che aiutano i brand a farsi scegliere, non solo a farsi
         vedere. E so che la fiducia si conquista: lo dimostra il fatto che con una delle professioniste che seguo siamo
         passati dalla diffidenza iniziale a un rapporto di lavoro che dura da più di due anni, costruito proprio
         sull’intesa.</p>
@@ -145,7 +149,8 @@
     <section id="formazione">
       <h2>Formazione</h2>
       <ul>
-        <li><strong>Master in Social Media</strong> – Start2Impact · 2022–2025. 17 progetti individuali valutati da
+        <li><strong>Master in Social Media</strong> – <a href="https://www.start2impact.it/" target="_blank"
+            rel="noopener">start2impact</a> · 2022–2025. 17 progetti individuali valutati da
           professionisti del settore.</li>
         <li><strong>Sviluppo web: HTML, CSS e JavaScript</strong> · in corso</li>
         <li><strong>Inglese livello C1 (QCER)</strong> – The British School of Trieste · 2009. Corso superato con
@@ -156,63 +161,40 @@
     </section>
 
     <section id="progetti">
-      <h2>Progetti</h2>
-      <p>Una selezione dei lavori realizzati per il master e per le mie collaborazioni.</p>
+      <h2>Progetti in evidenza</h2>
+      <p>Una selezione dei lavori realizzati per il Master in Social Media di start2impact e per le mie
+        collaborazioni. La raccolta completa, divisa per tipo, è nella pagina Progetti.</p>
       <div class="griglia-progetti">
-        <article class="progetto">
+        <a class="progetto" href="progetti.html#strategia">
           <img src="img/illy-copertina.webp"
             alt="Copertina del progetto: una tazzina di caffè con la scritta nella schiuma" loading="lazy">
           <h3>Strategia di social media marketing per illy caffè</h3>
-          <p class="periodo">Progetto finale del Master in Social Media · Start2Impact · 2025</p>
-          <p>Analisi della presenza digitale di illy e dei concorrenti Lavazza e Borbone, e una campagna per avvicinare
-            i giovani al tema della sostenibilità, con funnel, buyer personas, piano editoriale e contenuti per i
-            social.</p>
-          <p class="avvertenza">Progetto didattico, non commissionato da illy.</p>
-          <a href="documenti/progetto-finale-master.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
-        </article>
+          <p class="periodo">start2impact · 2025</p>
+        </a>
 
-        <article class="progetto">
-          <video controls preload="none" poster="img/video-editing-anteprima-mondo.webp">
-            <source src="video/video-editing-mondo.mp4" type="video/mp4">
-            Il tuo browser non supporta i video.
-          </video>
-          <h3>Sconfiggere la fame: un video sull'Obiettivo 2 dell’Agenda 2030 ONU</h3>
-          <p class="periodo">Progetto del Master in Social Media · Start2Impact · 2023</p>
-          <p>Un video di un minuto per sensibilizzare sugli Obiettivi per lo Sviluppo Sostenibile delle Nazioni Unite,
-            in particolare sul secondo: sconfiggere la fame. Ho curato montaggio, testi e voiceover per raccontare in
-            modo semplice un tema complesso come la sicurezza alimentare e l'agricoltura sostenibile.</p>
-          <a href="documenti/progetto-video-editing.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
-        </article>
+        <a class="progetto" href="progetti.html#contenuti">
+          <img src="img/video-editing-anteprima-mondo.webp"
+            alt="Copertina del progetto: il fotogramma di apertura del video sull'Obiettivo 2 dell'Agenda 2030"
+            loading="lazy">
+          <h3>Sconfiggere la fame: un video sull'Obiettivo 2 dell'Agenda 2030 ONU</h3>
+          <p class="periodo">start2impact · 2023</p>
+        </a>
 
-        <article class="progetto">
+        <a class="progetto" href="progetti.html#contenuti">
           <img src="img/grafica-per-social-media.webp"
             alt="Copertina del progetto: la scritta Progetto grafica per social media in un riquadro ciano, su una foto in bianco e nero di un cortile di borgo con un antico pozzo in pietra"
             loading="lazy">
           <h3>IncluDO, una comunicazione social tra tradizione e inclusione</h3>
-          <p class="periodo">Progetto del Master in Social Media · Start2Impact · 2023</p>
-          <p>Grafiche per i social di IncluDO, un'impresa sociale ipotetica proposta dalla piattaforma, che forma
-            migranti e persone svantaggiate nei mestieri artigiani dei borghi italiani. Ho sviluppato un'identità visiva
-            coerente per tre piattaforme: per Instagram immagine profilo, un carosello sui valori del brand, un post
-            promozionale e una story per un evento; per LinkedIn immagine profilo, copertina e un post per generare
-            contatti; per YouTube immagine profilo, copertina e thumbnail.</p>
-          <a href="documenti/grafica-social.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
-        </article>
+          <p class="periodo">start2impact · 2023</p>
+        </a>
 
-        <article class="progetto">
-          <figure>
-            <img src="img/locandina-luca-live.webp"
-              alt="Locandina di una serata di Luca Lucchesi al Green Bar a Trieste, con il nome in ciano e una foto in bianco e nero"
-              loading="lazy">
-            <figcaption>Foto a cura di Beppe Piras</figcaption>
-          </figure>
+        <a class="progetto" href="progetti.html#collaborazioni">
+          <img src="img/locandina-luca-live.webp"
+            alt="Locandina di una serata di Luca Lucchesi al Green Bar a Trieste, con il nome in ciano e una foto in bianco e nero"
+            loading="lazy">
           <h3>Locandina di una serata di musica dal vivo</h3>
           <p class="periodo">Collaborazione · 2025</p>
-          <p>Grafica per promuovere una serata di Luca Lucchesi, artista della scena musicale triestina. Una palette
-            ridotta al nero, al bianco e al ciano, con una foto in bianco e nero, per un impatto immediato. Realizzata
-            anche in formato post social.</p>
-          <a href="img/locandina-luca-live.webp" target="_blank">Scopri e visiona la locandina (immagine)</a>
-        </article>
-
+        </a>
       </div>
       <a href="progetti.html" class="pulsante">Vedi tutti i progetti</a>
     </section>
@@ -308,3 +290,4 @@
 </body>
 
 </html>
+

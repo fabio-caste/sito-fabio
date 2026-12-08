@@ -807,3 +807,256 @@ figcaption {
 body {
   overflow-x: clip;
 }
+
+
+/* ===== APERTURA CON LA FOTO A TUTTA LARGHEZZA ===== */
+
+/* La sezione esce dal contenitore centrale e arriva ai due bordi dello schermo */
+.hero-foto {
+  /* il verso della sfumatura orizzontale: segue il lato dove sta il testo */
+  --verso-sfumatura: to right;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: min(80vh, 720px);
+  border-bottom: none;
+}
+
+/* Foto, pioggia e testo occupano la stessa cella: uno sopra l'altro */
+.hero-foto>* {
+  grid-area: 1 / 1;
+}
+
+/* La foto riempie tutta la sezione */
+.hero-foto .apertura-immagine {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  position: relative;
+  margin: 0;
+  height: 100%;
+}
+
+.hero-foto .apertura-immagine img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+}
+
+/* Veli sulla foto, dal primo all'ultimo:
+   1. un velo uniforme, che abbassa la luce e fa risaltare la pioggia
+   2. una sfumatura verso il basso, che fonde la foto con la pagina
+   3. una sfumatura verso destra, che fa posto al testo */
+.hero-foto .apertura-immagine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(11, 15, 20, 0.35), rgba(11, 15, 20, 0.35)),
+    linear-gradient(to bottom,
+      rgba(11, 15, 20, 0.45) 0%,
+      rgba(11, 15, 20, 0) 20%,
+      rgba(11, 15, 20, 0) 58%,
+      var(--colore-sfondo) 100%),
+    linear-gradient(var(--verso-sfumatura),
+      rgba(11, 15, 20, 0) 0%,
+      rgba(11, 15, 20, 0.3) 42%,
+      rgba(11, 15, 20, 0.88) 80%);
+}
+
+/* La didascalia resta in basso a sinistra, sopra la foto */
+.hero-foto figcaption {
+  position: absolute;
+  left: 24px;
+  bottom: 14px;
+  margin: 0;
+  z-index: 3;
+}
+
+/* La pioggia scende sopra la foto.
+   Con "screen" il nero della tela non copre nulla e solo le lettere,
+   che sono chiare, si sommano alla foto: restano nitide senza spegnerla */
+.hero-foto #pioggia {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+
+/* Il testo sta sopra a tutto */
+.hero-foto .hero-testo {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  box-sizing: border-box;
+}
+
+.hero-foto .hero-testo h1 {
+  margin-top: 0;
+}
+
+/* Schermi larghi: il testo nella metà destra, accanto alla figura */
+@media (min-width: 701px) {
+  .hero-foto .hero-testo {
+    padding-left: 50%;
+  }
+}
+
+/* Cellulare: la foto più alta e il testo in basso */
+@media (max-width: 700px) {
+  .hero-foto {
+    min-height: min(78vh, 600px);
+    align-items: end;
+    text-align: left;
+  }
+
+  .hero-foto .apertura-immagine img {
+    object-position: 38% center;
+  }
+
+  .hero-foto .apertura-immagine::after {
+    background:
+      linear-gradient(rgba(11, 15, 20, 0.35), rgba(11, 15, 20, 0.35)),
+      linear-gradient(to bottom,
+        rgba(11, 15, 20, 0.5) 0%,
+        rgba(11, 15, 20, 0) 25%,
+        rgba(11, 15, 20, 0.85) 70%,
+        var(--colore-sfondo) 100%);
+  }
+
+  .hero-foto figcaption {
+    left: 24px;
+    top: auto;
+    bottom: 12px;
+  }
+
+  /* Sul cellulare il testo sta in basso: lì la pioggia si dirada,
+     così le lettere della frase non si confondono con quelle che cadono */
+  .hero-foto #pioggia {
+    -webkit-mask-image: linear-gradient(to bottom, black 28%, transparent 70%);
+    mask-image: linear-gradient(to bottom, black 28%, transparent 70%);
+  }
+
+  .hero-foto .hero-testo {
+    padding: 24px 24px 64px;
+  }
+
+  .hero-foto .pulsante {
+    display: inline-block;
+  }
+}
+
+/* Variante per le foto già molto scure: veli più leggeri, altrimenti
+   l'immagine si spegne del tutto, e ritaglio centrato sul soggetto */
+.hero-foto-buia .apertura-immagine::after {
+  background:
+    linear-gradient(to bottom,
+      rgba(11, 15, 20, 0.3) 0%,
+      rgba(11, 15, 20, 0) 18%,
+      rgba(11, 15, 20, 0) 62%,
+      var(--colore-sfondo) 100%),
+    linear-gradient(var(--verso-sfumatura),
+      rgba(11, 15, 20, 0) 0%,
+      rgba(11, 15, 20, 0) 45%,
+      rgba(11, 15, 20, 0.5) 88%);
+}
+
+@media (max-width: 700px) {
+  .hero-foto-buia .apertura-immagine img {
+    object-position: center;
+  }
+
+  .hero-foto-buia .apertura-immagine::after {
+    background: linear-gradient(to bottom,
+        rgba(11, 15, 20, 0.3) 0%,
+        rgba(11, 15, 20, 0) 18%,
+        rgba(11, 15, 20, 0.6) 52%,
+        rgba(11, 15, 20, 0.85) 75%,
+        var(--colore-sfondo) 100%);
+  }
+}
+
+/* Testo nella metà sinistra invece che nella destra */
+.hero-foto-sinistra {
+  --verso-sfumatura: to left;
+}
+
+@media (min-width: 701px) {
+  .hero-foto-sinistra .hero-testo {
+    padding-left: 40px;
+    padding-right: 50%;
+  }
+}
+
+/* Foto rovesciata come allo specchio */
+.specchiata {
+  transform: scaleX(-1);
+}
+
+/* Anteprime dei progetti nella home: la scheda è tutta un collegamento */
+a.progetto {
+  text-decoration: none;
+  color: var(--colore-testo);
+  transition: border-color 0.2s;
+}
+
+a.progetto:hover,
+a.progetto:focus-visible {
+  border-color: var(--colore-link);
+}
+
+a.progetto:hover h3 {
+  color: var(--colore-link);
+}
+
+a.progetto h3 {
+  margin-top: 12px;
+  transition: color 0.2s;
+}
+
+/* La voce del menu che corrisponde alla pagina aperta */
+nav a[aria-current="page"] {
+  color: var(--colore-link);
+}
+
+/* Schermi intermedi (tablet e finestre strette): nella pagina Progetti
+   la figura è al centro e finirebbe sotto il testo. Spostando il ritaglio
+   la si allontana, senza toccare né il testo né la foto */
+@media (min-width: 701px) and (max-width: 950px) {
+  .hero-foto-buia.hero-foto-sinistra .apertura-immagine img {
+    object-position: 12% center;
+  }
+}
+
+/* Nella stessa fascia la colonna del testo si stringe un poco,
+   così le righe finiscono prima di arrivare sulla figura */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .hero-foto-sinistra .hero-testo {
+    padding-right: 58%;
+  }
+}
+
+/* Il testo delle aperture resta leggibile anche se gli capita dietro
+   una parte chiara della foto: un'ombra morbida lo stacca dal fondo.
+   Sulle zone scure non si vede, lì non serve */
+.hero-foto .hero-testo h1,
+.hero-foto .hero-testo .intro {
+  text-shadow: 0 2px 14px rgba(11, 15, 20, 0.95), 0 0 4px rgba(11, 15, 20, 0.8);
+}
